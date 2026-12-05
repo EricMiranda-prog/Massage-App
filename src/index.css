@@ -1009,11 +1009,11 @@ ul {
 .welcome {
   min-height: 100dvh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
 }
 
 .welcome__head {
-  padding: max(24px, env(safe-area-inset-top)) 20px 0;
+  padding: 24px 20px 0;
 }
 
 .welcome__mark {
@@ -1307,4 +1307,10 @@ ul {
 .player__cautions {
   margin-top: 14px;
   font-size: 0.9375rem;
+}
+
+.index-row__name small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
 }

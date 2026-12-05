@@ -136,7 +136,10 @@ export function AtlasScreen(p: Props) {
                 return (
                   <li key={r.id}>
                     <button type="button" className="index-row" onClick={() => p.onRegion(r.id)}>
-                      <span className="index-row__name">{r.name}</span>
+                      <span className="index-row__name">
+                        {r.short}
+                        <small>{r.name}</small>
+                      </span>
                       {count > 0 && (
                         <span className="index-row__count">
                           {count} {count === 1 ? 'escolhido' : 'escolhidos'}

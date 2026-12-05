@@ -86,6 +86,9 @@ export function SafetyScreen({ onBack }: { onBack: () => void }) {
 export function Welcome({ onAccept }: { onAccept: () => void }) {
   return (
     <div className="welcome">
+      <header className="topbar">
+        <p className="topbar__title">Alívio</p>
+      </header>
       <header className="welcome__head">
         <h1 className="welcome__title">Antes de começar</h1>
       </header>
