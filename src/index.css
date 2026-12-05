@@ -1247,3 +1247,7 @@ ul {
 .welcome__flags {
   margin-top: 24px;
 }
+
+.welcome__foot .btn-primary {
+  max-width: 600px;
+}
