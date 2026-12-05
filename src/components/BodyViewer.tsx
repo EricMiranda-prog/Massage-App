@@ -13,7 +13,8 @@ interface Props {
   onToggle: (id: string) => void;
 }
 
-const MODEL_URL = `${import.meta.env.BASE_URL}models/corpo.glb`;
+// A prévia hospedada não serve .glb; ela usa a cópia em glTF JSON (VITE_MODEL_FILE).
+const MODEL_URL = `${import.meta.env.BASE_URL}models/${import.meta.env.VITE_MODEL_FILE ?? 'corpo.glb'}`;
 let loading: Promise<void> | null = null;
 
 export function BodyViewer(p: Props) {
