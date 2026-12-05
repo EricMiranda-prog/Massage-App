@@ -87,7 +87,6 @@ export function Welcome({ onAccept }: { onAccept: () => void }) {
   return (
     <div className="welcome">
       <header className="welcome__head">
-        <p className="welcome__mark">Alívio · atlas de massagem</p>
         <h1 className="welcome__title">Antes de começar</h1>
       </header>
       <main className="welcome__body">

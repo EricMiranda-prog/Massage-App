@@ -77,7 +77,6 @@ export function AtlasScreen(p: Props) {
                 : `Corpo humano, ${VIEW_LABEL[view].toLowerCase()}. Toque numa região ou use a lista de regiões.`
             }
           />
-          {!region && <p className="map-hint">Toque na região onde dói.</p>}
         </div>
 
         {region ? (

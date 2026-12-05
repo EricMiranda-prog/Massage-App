@@ -31,6 +31,10 @@ export interface Region {
   box: [number, number, number, number];
   /** Áreas de toque no corpo inteiro (lado direito; espelhadas). */
   zones: [number, number, number, number][];
+  /** Rótulo curto no mapa do corpo inteiro. */
+  short: string;
+  /** Ponto da linha-guia (lado direito) e lado do rótulo. */
+  label: { at: [number, number]; side: 'l' | 'r'; y: number };
 }
 
 export const PLATE_W = 400;
@@ -80,20 +84,20 @@ export const BODY_HALF_CLOSED = `${BODY_HALF} L 200 20 Z`;
 
 export const REGIONS: Region[] = [
   // Frente
-  { id: 'frente-cabeca', view: 'frente', name: 'Cabeça e pescoço', box: [150, 14, 100, 170], zones: [[150, 10, 100, 162]] },
-  { id: 'frente-peito', view: 'frente', name: 'Peito e ombros', box: [180, 160, 150, 150], zones: [[200, 172, 86, 128], [286, 172, 40, 68]] },
-  { id: 'frente-braco', view: 'frente', name: 'Braço e mão', box: [270, 230, 82, 400], zones: [[286, 240, 80, 400]] },
-  { id: 'frente-abdomen', view: 'frente', name: 'Abdômen', box: [180, 290, 100, 200], zones: [[200, 300, 86, 170]] },
-  { id: 'frente-coxa', view: 'frente', name: 'Quadril e coxa', box: [196, 440, 100, 250], zones: [[200, 470, 90, 215]] },
-  { id: 'frente-perna', view: 'frente', name: 'Perna e canela', box: [200, 680, 80, 228], zones: [[200, 685, 80, 225]] },
+  { id: 'frente-cabeca', view: 'frente', name: 'Cabeça e pescoço', box: [150, 14, 100, 170], zones: [[150, 10, 100, 162]], short: 'Cabeça', label: { at: [240, 74], side: 'r', y: 70 } },
+  { id: 'frente-peito', view: 'frente', name: 'Peito e ombros', box: [180, 160, 150, 150], zones: [[200, 172, 86, 128], [286, 172, 40, 68]], short: 'Peito', label: { at: [250, 228], side: 'l', y: 230 } },
+  { id: 'frente-braco', view: 'frente', name: 'Braço e mão', box: [270, 230, 82, 400], zones: [[286, 240, 80, 400]], short: 'Braço', label: { at: [322, 340], side: 'r', y: 340 } },
+  { id: 'frente-abdomen', view: 'frente', name: 'Abdômen', box: [180, 290, 100, 200], zones: [[200, 300, 86, 170]], short: 'Abdômen', label: { at: [232, 390], side: 'l', y: 390 } },
+  { id: 'frente-coxa', view: 'frente', name: 'Quadril e coxa', box: [196, 440, 100, 250], zones: [[200, 470, 90, 215]], short: 'Coxa', label: { at: [256, 580], side: 'r', y: 590 } },
+  { id: 'frente-perna', view: 'frente', name: 'Perna e canela', box: [200, 680, 80, 228], zones: [[200, 685, 80, 225]], short: 'Perna', label: { at: [244, 770], side: 'l', y: 770 } },
   // Costas
-  { id: 'costas-nuca', view: 'costas', name: 'Nuca e ombros', box: [196, 96, 110, 120], zones: [[200, 10, 86, 186]] },
-  { id: 'costas-alta', view: 'costas', name: 'Parte alta das costas', box: [196, 170, 134, 230], zones: [[200, 196, 86, 134], [286, 172, 40, 68]] },
-  { id: 'costas-braco', view: 'costas', name: 'Braço e antebraço', box: [270, 230, 82, 330], zones: [[286, 240, 80, 400]] },
-  { id: 'costas-lombar', view: 'costas', name: 'Lombar', box: [196, 290, 80, 190], zones: [[200, 330, 86, 130]] },
-  { id: 'costas-gluteo', view: 'costas', name: 'Glúteos e quadril', box: [196, 430, 100, 150], zones: [[200, 460, 90, 100]] },
-  { id: 'costas-coxa', view: 'costas', name: 'Parte de trás da coxa', box: [200, 550, 80, 150], zones: [[200, 560, 90, 125]] },
-  { id: 'costas-panturrilha', view: 'costas', name: 'Panturrilha e pé', box: [200, 670, 80, 236], zones: [[200, 685, 80, 225]] },
+  { id: 'costas-nuca', view: 'costas', name: 'Nuca e ombros', box: [196, 96, 110, 120], zones: [[200, 10, 86, 186]], short: 'Nuca', label: { at: [232, 160], side: 'r', y: 140 } },
+  { id: 'costas-alta', view: 'costas', name: 'Parte alta das costas', box: [196, 170, 134, 230], zones: [[200, 196, 86, 134], [286, 172, 40, 68]], short: 'Costas', label: { at: [248, 250], side: 'l', y: 250 } },
+  { id: 'costas-braco', view: 'costas', name: 'Braço e antebraço', box: [270, 230, 82, 330], zones: [[286, 240, 80, 400]], short: 'Braço', label: { at: [318, 340], side: 'r', y: 340 } },
+  { id: 'costas-lombar', view: 'costas', name: 'Lombar', box: [196, 290, 80, 190], zones: [[200, 330, 86, 130]], short: 'Lombar', label: { at: [214, 410], side: 'l', y: 410 } },
+  { id: 'costas-gluteo', view: 'costas', name: 'Glúteos e quadril', box: [196, 430, 100, 150], zones: [[200, 460, 90, 100]], short: 'Glúteos', label: { at: [256, 520], side: 'r', y: 520 } },
+  { id: 'costas-coxa', view: 'costas', name: 'Parte de trás da coxa', box: [200, 550, 80, 150], zones: [[200, 560, 90, 125]], short: 'Coxa', label: { at: [240, 624], side: 'l', y: 624 } },
+  { id: 'costas-panturrilha', view: 'costas', name: 'Panturrilha e pé', box: [200, 670, 80, 236], zones: [[200, 685, 80, 225]], short: 'Panturrilha', label: { at: [246, 740], side: 'r', y: 760 } },
 ];
 
 /* ---------- Músculos ---------- */

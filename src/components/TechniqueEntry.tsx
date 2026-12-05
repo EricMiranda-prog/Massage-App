@@ -30,9 +30,9 @@ export function TechniqueEntry({ technique: t, selected, favorite, onFavorite, o
     <li className="entry">
       <div className="entry__top">
         <div className="entry__titles">
-          <span className={`mode-tag mode-tag--${t.mode}`}>{MODE_LABEL[t.mode]}</span>
           <h2 className="entry__title">{t.title}</h2>
           <div className="entry__meta">
+            <span className={`mode-tag mode-tag--${t.mode}`}>{MODE_LABEL[t.mode]}</span>
             <span>{formatDose(t)}</span>
             <span>
               <Dose level={t.intensity} />
@@ -62,6 +62,34 @@ export function TechniqueEntry({ technique: t, selected, favorite, onFavorite, o
         )}
       </p>
 
+      <ul className="cautions entry__cautions" aria-label="Cuidados">
+        {t.cautions.map((c) => (
+          <li key={c}>
+            <Alert size={16} />
+            <span>{c}</span>
+          </li>
+        ))}
+      </ul>
+
+      <p className="entry__source">
+        Fonte:{' '}
+        {t.sources.map((id, i) => {
+          const src = SOURCES[id];
+          return (
+            <span key={id}>
+              {i > 0 && '; '}
+              {src.url ? (
+                <a href={src.url} target="_blank" rel="noreferrer">
+                  {src.label}
+                </a>
+              ) : (
+                src.label
+              )}
+            </span>
+          );
+        })}
+      </p>
+
       <details>
         <summary>
           <ChevronRight size={18} />
@@ -78,36 +106,6 @@ export function TechniqueEntry({ technique: t, selected, favorite, onFavorite, o
               <li key={s}>{s}</li>
             ))}
           </ol>
-        </div>
-        <div className="detail-block">
-          <h3>Cuidados</h3>
-          <ul className="cautions">
-            {t.cautions.map((c) => (
-              <li key={c}>
-                <Alert size={16} />
-                <span>{c}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="detail-block">
-          <h3>Fonte</h3>
-          <ul className="sources">
-            {t.sources.map((id) => {
-              const s = SOURCES[id];
-              return (
-                <li key={id}>
-                  {s.url ? (
-                    <a href={s.url} target="_blank" rel="noreferrer">
-                      {s.label}
-                    </a>
-                  ) : (
-                    s.label
-                  )}
-                </li>
-              );
-            })}
-          </ul>
         </div>
       </details>
 

@@ -229,6 +229,9 @@ ul {
 .plate {
   display: block;
   width: 100%;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
   height: min(64dvh, 620px);
   touch-action: manipulation;
   user-select: none;
@@ -322,6 +325,25 @@ ul {
 
 .plate .tag {
   cursor: pointer;
+}
+
+.plate .map-label {
+  cursor: pointer;
+}
+
+.plate .map-label text {
+  font-family: var(--serif);
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  fill: var(--ink);
+}
+
+.plate .map-label:hover text {
+  fill: var(--terra-deep);
+}
+
+.plate .map-label .leader {
+  stroke-opacity: 0.6;
 }
 
 .map-hint {
@@ -1250,4 +1272,39 @@ ul {
 
 .welcome__foot .btn-primary {
   max-width: 600px;
+}
+
+@media (min-width: 900px) {
+  .welcome__head,
+  .welcome__body {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .welcome__foot {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.entry__cautions {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+}
+
+.entry__source {
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  max-width: 65ch;
+}
+
+.entry__meta .mode-tag {
+  margin-bottom: 0;
+}
+
+.player__cautions {
+  margin-top: 14px;
+  font-size: 0.9375rem;
 }

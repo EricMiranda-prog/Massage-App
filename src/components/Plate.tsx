@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  AXIS,
   BODY_HALF,
   BODY_HALF_CLOSED,
   MUSCLES,
@@ -25,13 +26,24 @@ interface Props {
   label: string;
 }
 
+/** Traços de referência: orelha, mandíbula, clavícula, dedos, joelho. */
+const BODY_DETAIL: Record<View, string> = {
+  frente:
+    'M 249 66 C 257 66 259 90 249 96 M 236 116 C 226 128 212 132 200 132 ' +
+    'M 206 178 C 232 172 262 176 286 186 M 324 606 L 325 622 M 332 604 L 335 618 ' +
+    'M 228 684 C 232 676 246 676 250 684 C 248 694 232 694 228 684',
+  costas:
+    'M 249 66 C 257 66 259 90 249 96 M 324 606 L 325 622 M 332 604 L 335 618 ' +
+    'M 222 676 C 232 680 246 680 254 676',
+};
+
 const FULL: Box = [0, 0, PLATE_W, PLATE_H];
 const ZOOM_MS = 520;
 
-function fit([x, y, w, h]: Box, aspect: number): Box {
+function fit([x, y, w, h]: Box, aspect: number, anchorLeft = false): Box {
   if (w / h < aspect) {
     const nw = h * aspect;
-    return [x - (nw - w) / 2, y, nw, h];
+    return [anchorLeft ? x : x - (nw - w) / 2, y, nw, h];
   }
   const nh = w / aspect;
   return [x, y - (nh - h) / 2, w, nh];
@@ -41,7 +53,9 @@ function focusBox(region: Region): Box {
   const [x, y, w, h] = region.box;
   const pad = Math.max(w, h) * 0.06;
   const gutter = Math.max(56, w * 0.6);
-  return [x - pad, y - pad, w + pad * 2 + gutter, h + pad * 2];
+  // Regiões do tronco começam no eixo do corpo: a prancha corta na linha média.
+  const left = x <= AXIS ? AXIS - 1 : x - pad;
+  return [left, y - pad, x + w + pad + gutter - left, h + pad * 2];
 }
 
 const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
@@ -72,7 +86,7 @@ export function Plate({ view, focus, selected, onToggle, onPickRegion, label }: 
   const [size, setSize] = useState({ w: 360, h: 520 });
   const aspect = size.w / size.h;
 
-  const target = useMemo(() => fit(focus ? focusBox(focus) : FULL, aspect), [focus, aspect]);
+  const target = useMemo(() => focus ? fit(focusBox(focus), aspect, true) : fit(FULL, aspect), [focus, aspect]);
   const [vb, setVb] = useState<Box>(target);
   const [settled, setSettled] = useState(true);
   const vbRef = useRef(vb);
@@ -159,6 +173,18 @@ export function Plate({ view, focus, selected, onToggle, onPickRegion, label }: 
         </clipPath>
         {angles.map((a) => (
           <pattern
+            key={`c${a}`}
+            id={`fiberc-${a}`}
+            width="4.6"
+            height="4.6"
+            patternUnits="userSpaceOnUse"
+            patternTransform={`rotate(${a})`}
+          >
+            <line x1="0" y1="2.3" x2="4.6" y2="2.3" stroke="var(--ink)" strokeWidth="0.7" strokeOpacity="0.4" />
+          </pattern>
+        ))}
+        {angles.map((a) => (
+          <pattern
             key={a}
             id={`fiber-${a}`}
             width="2.6"
@@ -175,6 +201,17 @@ export function Plate({ view, focus, selected, onToggle, onPickRegion, label }: 
       <g>
         <path d={BODY_HALF_CLOSED} fill="var(--flesh)" />
         <path d={mirrorPath(BODY_HALF_CLOSED)} fill="var(--flesh)" />
+        {[BODY_DETAIL[view], mirrorPath(BODY_DETAIL[view])].map((d, i) => (
+          <path
+            key={i}
+            d={d}
+            fill="none"
+            stroke="var(--ink)"
+            strokeOpacity="0.45"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
         {view === 'costas' ? (
           <path
             d="M 200 132 L 200 486"
@@ -211,7 +248,7 @@ export function Plate({ view, focus, selected, onToggle, onPickRegion, label }: 
             {[m.d, mirrorPath(m.d)].map((d, side) => (
               <g key={side}>
                 <path className="m-wash" d={d} strokeWidth="0.8" vectorEffect="non-scaling-stroke" />
-                <path className="m-hatch" d={d} fill={`url(#fiber-${side === 0 ? m.fiber : 180 - m.fiber})`} />
+                <path className="m-hatch" d={d} fill={`url(#${focus ? 'fiber' : 'fiberc'}-${side === 0 ? m.fiber : 180 - m.fiber})`} />
               </g>
             ))}
           </g>
@@ -261,6 +298,33 @@ export function Plate({ view, focus, selected, onToggle, onPickRegion, label }: 
               ));
             }),
           )}
+        </g>
+      )}
+
+      {/* Rótulos das regiões no mapa do corpo inteiro */}
+      {!focus && (
+        <g className="map-labels">
+          {viewRegions.map((r) => {
+            const { at, side, y } = r.label;
+            const ax = side === 'r' ? at[0] : PLATE_W - at[0];
+            const tx = side === 'r' ? 358 : PLATE_W - 358;
+            const ex = side === 'r' ? tx - 5 * unit : tx + 5 * unit;
+            return (
+              <g key={r.id} className="map-label" onClick={() => onPickRegion(r.id)}>
+                <line className="leader" x1={ax} y1={at[1]} x2={ex} y2={y} strokeWidth={0.8 * unit} />
+                <circle className="leader-dot" cx={ax} cy={at[1]} r={1.8 * unit} />
+                <text
+                  x={tx}
+                  y={y}
+                  fontSize={12 * unit}
+                  textAnchor={side === 'r' ? 'start' : 'end'}
+                  dominantBaseline="central"
+                >
+                  {r.short}
+                </text>
+              </g>
+            );
+          })}
         </g>
       )}
 

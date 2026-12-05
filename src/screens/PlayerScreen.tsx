@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { TECHNIQUES, INTENSITY_LABEL, MODE_LABEL } from '../data/techniques';
 import { formatClock } from '../lib/routine';
-import { Close, Pause, Play, SkipNext, SkipPrev } from '../components/Icons';
+import { Alert, Close, Pause, Play, SkipNext, SkipPrev } from '../components/Icons';
 
 interface Props {
   ids: string[];
@@ -136,13 +136,19 @@ export function PlayerScreen({ ids, onExit }: Props) {
           </div>
         ) : (
           <>
-            <p className="player__count">
-              Técnica {idx + 1} de {totalSteps} · {MODE_LABEL[t.mode]}
-            </p>
             <h1 className="player__title">{t.title}</h1>
             <p className="player__sub">
-              {t.position}. {t.tool}. {INTENSITY_LABEL[t.intensity]}.
+              Técnica {idx + 1} de {totalSteps} · {MODE_LABEL[t.mode]}. {t.position}. {t.tool}.{' '}
+              {INTENSITY_LABEL[t.intensity]}.
             </p>
+            <ul className="cautions player__cautions" aria-label="Cuidados">
+              {t.cautions.map((c) => (
+                <li key={c}>
+                  <Alert size={16} />
+                  <span>{c}</span>
+                </li>
+              ))}
+            </ul>
 
             <div className="timer" aria-live="off">
               <span className="timer__clock" role="timer" aria-label={`Faltam ${formatClock(remaining)}`}>
