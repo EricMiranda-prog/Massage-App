@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T18:56:15+00:00",
+  "title": "Design System: Alívio",
+  "extensions": {
+    "colorMeta": {
+      "terra": {
+        "role": "primary",
+        "displayName": "Atlas Terracotta",
+        "canonical": "oklch(0.58 0.15 38)",
+        "tonalRamp": [
+          "oklch(0.15 0.037 38)",
+          "oklch(0.25 0.065 38)",
+          "oklch(0.35 0.093 38)",
+          "oklch(0.45 0.122 38)",
+          "oklch(0.55 0.150 38)",
+          "oklch(0.70 0.108 38)",
+          "oklch(0.85 0.065 38)",
+          "oklch(0.95 0.037 38)"
+        ]
+      },
+      "terra-deep": {
+        "role": "primary",
+        "displayName": "Burnt Terracotta",
+        "canonical": "oklch(0.49 0.14 36)",
+        "tonalRamp": [
+          "oklch(0.15 0.034 36)",
+          "oklch(0.25 0.061 36)",
+          "oklch(0.35 0.087 36)",
+          "oklch(0.45 0.114 36)",
+          "oklch(0.55 0.140 36)",
+          "oklch(0.70 0.100 36)",
+          "oklch(0.85 0.061 36)",
+          "oklch(0.95 0.034 36)"
+        ]
+      },
+      "terra-hover": {
+        "role": "primary",
+        "displayName": "Pressed Terracotta",
+        "canonical": "oklch(0.44 0.13 36)",
+        "tonalRamp": [
+          "oklch(0.15 0.032 36)",
+          "oklch(0.25 0.056 36)",
+          "oklch(0.35 0.081 36)",
+          "oklch(0.45 0.105 36)",
+          "oklch(0.55 0.130 36)",
+          "oklch(0.70 0.093 36)",
+          "oklch(0.85 0.056 36)",
+          "oklch(0.95 0.032 36)"
+        ]
+      },
+      "terra-wash": {
+        "role": "primary",
+        "displayName": "Terracotta Wash",
+        "canonical": "oklch(0.90 0.05 45)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 45)",
+          "oklch(0.25 0.022 45)",
+          "oklch(0.35 0.031 45)",
+          "oklch(0.45 0.041 45)",
+          "oklch(0.55 0.050 45)",
+          "oklch(0.70 0.036 45)",
+          "oklch(0.85 0.022 45)",
+          "oklch(0.95 0.012 45)"
+        ]
+      },
+      "on-terra": {
+        "role": "primary",
+        "displayName": "Paper White on Terracotta",
+        "canonical": "oklch(0.985 0.008 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 80)",
+          "oklch(0.25 0.003 80)",
+          "oklch(0.35 0.005 80)",
+          "oklch(0.45 0.006 80)",
+          "oklch(0.55 0.008 80)",
+          "oklch(0.70 0.006 80)",
+          "oklch(0.85 0.003 80)",
+          "oklch(0.95 0.002 80)"
+        ]
+      },
+      "cloth": {
+        "role": "secondary",
+        "displayName": "Bookcloth Sage",
+        "canonical": "oklch(0.38 0.035 145)",
+        "tonalRamp": [
+          "oklch(0.15 0.009 145)",
+          "oklch(0.25 0.015 145)",
+          "oklch(0.35 0.022 145)",
+          "oklch(0.45 0.028 145)",
+          "oklch(0.55 0.035 145)",
+          "oklch(0.70 0.025 145)",
+          "oklch(0.85 0.015 145)",
+          "oklch(0.95 0.009 145)"
+        ]
+      },
+      "cloth-ink": {
+        "role": "secondary",
+        "displayName": "Cloth Ink",
+        "canonical": "oklch(0.95 0.02 100)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 100)",
+          "oklch(0.25 0.009 100)",
+          "oklch(0.35 0.012 100)",
+          "oklch(0.45 0.016 100)",
+          "oklch(0.55 0.020 100)",
+          "oklch(0.70 0.014 100)",
+          "oklch(0.85 0.009 100)",
+          "oklch(0.95 0.005 100)"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Sage",
+        "canonical": "oklch(0.58 0.05 140)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 140)",
+          "oklch(0.25 0.022 140)",
+          "oklch(0.35 0.031 140)",
+          "oklch(0.45 0.041 140)",
+          "oklch(0.55 0.050 140)",
+          "oklch(0.70 0.036 140)",
+          "oklch(0.85 0.022 140)",
+          "oklch(0.95 0.012 140)"
+        ]
+      },
+      "sage-wash": {
+        "role": "secondary",
+        "displayName": "Sage Wash",
+        "canonical": "oklch(0.88 0.035 135)",
+        "tonalRamp": [
+          "oklch(0.15 0.009 135)",
+          "oklch(0.25 0.015 135)",
+          "oklch(0.35 0.022 135)",
+          "oklch(0.45 0.028 135)",
+          "oklch(0.55 0.035 135)",
+          "oklch(0.70 0.025 135)",
+          "oklch(0.85 0.015 135)",
+          "oklch(0.95 0.009 135)"
+        ]
+      },
+      "sage-ink": {
+        "role": "secondary",
+        "displayName": "Sage Ink",
+        "canonical": "oklch(0.40 0.05 140)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 140)",
+          "oklch(0.25 0.022 140)",
+          "oklch(0.35 0.031 140)",
+          "oklch(0.45 0.041 140)",
+          "oklch(0.55 0.050 140)",
+          "oklch(0.70 0.036 140)",
+          "oklch(0.85 0.022 140)",
+          "oklch(0.95 0.012 140)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Atlas Paper",
+        "canonical": "oklch(0.945 0.022 82)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 82)",
+          "oklch(0.25 0.010 82)",
+          "oklch(0.35 0.014 82)",
+          "oklch(0.45 0.018 82)",
+          "oklch(0.55 0.022 82)",
+          "oklch(0.70 0.016 82)",
+          "oklch(0.85 0.010 82)",
+          "oklch(0.95 0.005 82)"
+        ]
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Paper",
+        "canonical": "oklch(0.915 0.028 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.007 80)",
+          "oklch(0.25 0.012 80)",
+          "oklch(0.35 0.017 80)",
+          "oklch(0.45 0.023 80)",
+          "oklch(0.55 0.028 80)",
+          "oklch(0.70 0.020 80)",
+          "oklch(0.85 0.012 80)",
+          "oklch(0.95 0.007 80)"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "canonical": "oklch(0.965 0.016 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 85)",
+          "oklch(0.25 0.007 85)",
+          "oklch(0.35 0.010 85)",
+          "oklch(0.45 0.013 85)",
+          "oklch(0.55 0.016 85)",
+          "oklch(0.70 0.011 85)",
+          "oklch(0.85 0.007 85)",
+          "oklch(0.95 0.004 85)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.80 0.03 70)",
+        "tonalRamp": [
+          "oklch(0.15 0.007 70)",
+          "oklch(0.25 0.013 70)",
+          "oklch(0.35 0.019 70)",
+          "oklch(0.45 0.024 70)",
+          "oklch(0.55 0.030 70)",
+          "oklch(0.70 0.022 70)",
+          "oklch(0.85 0.013 70)",
+          "oklch(0.95 0.007 70)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Brown Ink",
+        "canonical": "oklch(0.26 0.03 50)",
+        "tonalRamp": [
+          "oklch(0.15 0.007 50)",
+          "oklch(0.25 0.013 50)",
+          "oklch(0.35 0.019 50)",
+          "oklch(0.45 0.024 50)",
+          "oklch(0.55 0.030 50)",
+          "oklch(0.70 0.022 50)",
+          "oklch(0.85 0.013 50)",
+          "oklch(0.95 0.007 50)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "oklch(0.43 0.035 55)",
+        "tonalRamp": [
+          "oklch(0.15 0.009 55)",
+          "oklch(0.25 0.015 55)",
+          "oklch(0.35 0.022 55)",
+          "oklch(0.45 0.028 55)",
+          "oklch(0.55 0.035 55)",
+          "oklch(0.70 0.025 55)",
+          "oklch(0.85 0.015 55)",
+          "oklch(0.95 0.009 55)"
+        ]
+      },
+      "flesh": {
+        "role": "neutral",
+        "displayName": "Flesh",
+        "canonical": "oklch(0.885 0.035 65)",
+        "tonalRamp": [
+          "oklch(0.15 0.009 65)",
+          "oklch(0.25 0.015 65)",
+          "oklch(0.35 0.022 65)",
+          "oklch(0.45 0.028 65)",
+          "oklch(0.55 0.035 65)",
+          "oklch(0.70 0.025 65)",
+          "oklch(0.85 0.015 65)",
+          "oklch(0.95 0.009 65)"
+        ]
+      },
+      "muscle": {
+        "role": "neutral",
+        "displayName": "Muscle",
+        "canonical": "oklch(0.79 0.05 66)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 66)",
+          "oklch(0.25 0.022 66)",
+          "oklch(0.35 0.031 66)",
+          "oklch(0.45 0.041 66)",
+          "oklch(0.55 0.050 66)",
+          "oklch(0.70 0.036 66)",
+          "oklch(0.85 0.022 66)",
+          "oklch(0.95 0.012 66)"
+        ]
+      },
+      "muscle-quiet": {
+        "role": "neutral",
+        "displayName": "Quiet Muscle",
+        "canonical": "oklch(0.82 0.045 62)",
+        "tonalRamp": [
+          "oklch(0.15 0.011 62)",
+          "oklch(0.25 0.019 62)",
+          "oklch(0.35 0.028 62)",
+          "oklch(0.45 0.036 62)",
+          "oklch(0.55 0.045 62)",
+          "oklch(0.70 0.032 62)",
+          "oklch(0.85 0.020 62)",
+          "oklch(0.95 0.011 62)"
+        ]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Warning Red",
+        "canonical": "oklch(0.50 0.16 28)",
+        "tonalRamp": [
+          "oklch(0.15 0.039 28)",
+          "oklch(0.25 0.069 28)",
+          "oklch(0.35 0.100 28)",
+          "oklch(0.45 0.130 28)",
+          "oklch(0.55 0.160 28)",
+          "oklch(0.70 0.115 28)",
+          "oklch(0.85 0.069 28)",
+          "oklch(0.95 0.039 28)"
+        ]
+      },
+      "alert-wash": {
+        "role": "tertiary",
+        "displayName": "Warning Wash",
+        "canonical": "oklch(0.93 0.035 35)",
+        "tonalRamp": [
+          "oklch(0.15 0.009 35)",
+          "oklch(0.25 0.015 35)",
+          "oklch(0.35 0.022 35)",
+          "oklch(0.45 0.028 35)",
+          "oklch(0.55 0.035 35)",
+          "oklch(0.70 0.025 35)",
+          "oklch(0.85 0.015 35)",
+          "oklch(0.95 0.009 35)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "First-run safety title."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles: routine, safety, done; player technique title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Top bar name, safety section heads, legend and entry titles."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "List section titles, tray count."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Popular muscle names, steps, prose at 60-65ch."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Hints, back link, alert text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button, chip and filter labels."
+      },
+      "technical": {
+        "displayName": "Technical",
+        "purpose": "Italic serif technical muscle names under the popular name."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Small-caps plate numbering and region map labels."
+      },
+      "timer": {
+        "displayName": "Timer",
+        "purpose": "Routine countdown, legible at arm's length."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tray-lift",
+        "value": "0 -6px 18px oklch(0.3 0.03 60 / 0.08)",
+        "purpose": "Upward ambient shadow on the fixed bottom tray only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for all state transitions (160-220ms)."
+      },
+      {
+        "name": "state-fast",
+        "value": "160ms",
+        "purpose": "Hover/press fills on buttons, rows, zones."
+      },
+      {
+        "name": "plate-zoom",
+        "value": "520ms easeOutExpo (1 - 2^(-10t)) on the SVG viewBox",
+        "purpose": "Zoom from body map into a region."
+      },
+      {
+        "name": "leader-draw",
+        "value": "stroke-dashoffset 420ms ease-out, 45ms stagger per leader; tags fade 240ms after +200ms",
+        "purpose": "Signature: leader lines draw from muscle to numbered tag after zoom settles."
+      },
+      {
+        "name": "disclosure",
+        "value": "rotate(90deg) 200ms ease-out",
+        "purpose": "Chevron of the \"Como fazer\" disclosure."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition/animation 0.01ms; zoom snaps",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "guided-2col",
+        "value": "520px"
+      },
+      {
+        "name": "atlas-2col",
+        "value": "900px"
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--terra-deep); outline-offset: 2px; border-radius: 4px",
+      "purpose": "Every focusable element."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one forward action per view: \"Ver massagens (N)\", \"Começar\".",
+      "html": "<button class=\"ds-btn-primary\">Ver massagens (3)</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--terra-deep,oklch(0.49 0.14 36));color:oklch(0.985 0.008 80);font:600 0.9375rem/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),transform 160ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-primary:hover{background:oklch(0.44 0.13 36)}.ds-btn-primary:active{transform:scale(0.98)}.ds-btn-primary:focus-visible{outline:2px solid oklch(0.49 0.14 36);outline-offset:2px}.ds-btn-primary:disabled{background:oklch(0.80 0.03 70);color:oklch(0.43 0.035 55);cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet alternative action beside the primary.",
+      "html": "<button class=\"ds-btn-secondary\">Voltar ao mapa</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:1px solid oklch(0.43 0.035 55);border-radius:999px;background:transparent;color:oklch(0.26 0.03 50);font:600 0.9375rem/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-secondary:hover{background:oklch(0.915 0.028 80)}.ds-btn-secondary:focus-visible{outline:2px solid oklch(0.49 0.14 36);outline-offset:2px}"
+    },
+    {
+      "name": "Sage Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Structural action in bookcloth sage, e.g. \"Selecionar todos\".",
+      "html": "<button class=\"ds-btn-text\">Selecionar todos</button>",
+      "css": ".ds-btn-text{min-height:40px;padding:0 12px;border:1px solid oklch(0.58 0.05 140);border-radius:999px;background:transparent;color:oklch(0.40 0.05 140);font:600 0.875rem/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-text:hover{background:oklch(0.88 0.035 135)}.ds-btn-text:focus-visible{outline:2px solid oklch(0.49 0.14 36);outline-offset:2px}"
+    },
+    {
+      "name": "Top Bar with Front/Back Switch",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Sticky bookcloth bar: serif product name and the Frente/Costas segmented pill.",
+      "html": "<header class=\"ds-topbar\"><span class=\"ds-topbar-title\">Alívio</span><div class=\"ds-seg\"><button aria-pressed=\"true\">Frente</button><button aria-pressed=\"false\">Costas</button></div></header>",
+      "css": ".ds-topbar{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px 8px 16px;background:oklch(0.38 0.035 145);color:oklch(0.95 0.02 100)}.ds-topbar-title{flex:1;font-family:\"Libre Caslon Text\",\"Iowan Old Style\",Georgia,serif;font-size:1.375rem;letter-spacing:0.01em}.ds-seg{display:inline-flex;padding:3px;border-radius:999px;background:oklch(0 0 0 / 0.22)}.ds-seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:none;color:oklch(0.92 0.02 100);font:0.875rem system-ui,-apple-system,sans-serif;cursor:pointer;transition:background-color 180ms cubic-bezier(0.16,1,0.3,1),color 180ms cubic-bezier(0.16,1,0.3,1)}.ds-seg button[aria-pressed=\"true\"]{background:oklch(0.945 0.022 82);color:oklch(0.26 0.03 50)}.ds-seg button:focus-visible{outline:2px solid oklch(0.95 0.02 100);outline-offset:2px}"
+    },
+    {
+      "name": "Legend Row",
+      "kind": "custom",
+      "refersTo": "legend-row",
+      "description": "Ruled legend row: numbered tag, popular name over italic technical name, checkbox.",
+      "html": "<ul class=\"ds-legend\"><li><button class=\"ds-legend-row\" role=\"checkbox\" aria-checked=\"true\"><span class=\"ds-num\">1</span><span><span class=\"ds-name\">Trapézio</span><span class=\"ds-tech\">Trapezius, parte descendente</span></span><span class=\"ds-check\">✓</span></button></li><li><button class=\"ds-legend-row\" role=\"checkbox\" aria-checked=\"false\"><span class=\"ds-num\">2</span><span><span class=\"ds-name\">Elevador da escápula</span><span class=\"ds-tech\">Levator scapulae</span></span><span class=\"ds-check\"></span></button></li></ul>",
+      "css": ".ds-legend{list-style:none;margin:0;padding:0;border-top:1px solid oklch(0.80 0.03 70);background:oklch(0.945 0.022 82);color:oklch(0.26 0.03 50)}.ds-legend li{border-bottom:1px solid oklch(0.80 0.03 70)}.ds-legend-row{display:grid;grid-template-columns:28px 1fr 24px;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 4px;border:0;background:none;text-align:left;font:1rem/1.5 system-ui,-apple-system,sans-serif;color:inherit;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1)}.ds-legend-row:hover{background:oklch(0.915 0.028 80)}.ds-legend-row:focus-visible{outline:2px solid oklch(0.49 0.14 36);outline-offset:2px}.ds-num{display:grid;place-items:center;width:26px;height:26px;border:1px solid oklch(0.26 0.03 50);border-radius:50%;font:0.8125rem \"Libre Caslon Text\",Georgia,serif}.ds-legend-row[aria-checked=\"true\"] .ds-num{background:oklch(0.58 0.15 38);border-color:oklch(0.49 0.14 36);color:oklch(0.98 0.01 80)}.ds-name{display:block;line-height:1.3}.ds-tech{display:block;font:italic 0.875rem \"Libre Caslon Text\",Georgia,serif;color:oklch(0.43 0.035 55)}.ds-check{width:22px;height:22px;border:1.5px solid oklch(0.43 0.035 55);border-radius:5px;display:grid;place-items:center;font-size:0.8rem;color:transparent}.ds-legend-row[aria-checked=\"true\"] .ds-check{background:oklch(0.49 0.14 36);border-color:oklch(0.49 0.14 36);color:oklch(0.98 0.01 80)}"
+    },
+    {
+      "name": "Selected Muscle Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Terracotta-wash pill listing a selected muscle on the routine page, with remove button.",
+      "html": "<span class=\"ds-chip\">Trapézio<button aria-label=\"Remover\">×</button></span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 6px 0 12px;border-radius:999px;background:oklch(0.90 0.05 45);color:oklch(0.26 0.03 50);font:0.875rem system-ui,-apple-system,sans-serif}.ds-chip button{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:none;color:oklch(0.43 0.035 55);cursor:pointer}.ds-chip button:hover{background:oklch(0.85 0.06 45)}.ds-chip button:focus-visible{outline:2px solid oklch(0.49 0.14 36);outline-offset:2px}"
+    },
+    {
+      "name": "Filter Pills",
+      "kind": "chip",
+      "refersTo": "filter-pill",
+      "description": "Todas / Em mim / Em outra pessoa filter; pressed inverts to ink.",
+      "html": "<div class=\"ds-filter\"><button aria-pressed=\"true\">Todas</button><button aria-pressed=\"false\">Em mim</button><button aria-pressed=\"false\">Em outra pessoa</button></div>",
+      "css": ".ds-filter{display:flex;gap:6px}.ds-filter button{min-height:36px;padding:0 14px;border:1px solid oklch(0.80 0.03 70);border-radius:999px;background:none;color:oklch(0.26 0.03 50);font:0.875rem system-ui,-apple-system,sans-serif;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1)}.ds-filter button:hover{background:oklch(0.915 0.028 80)}.ds-filter button[aria-pressed=\"true\"]{background:oklch(0.26 0.03 50);border-color:oklch(0.26 0.03 50);color:oklch(0.945 0.022 82)}.ds-filter button:focus-visible{outline:2px solid oklch(0.49 0.14 36);outline-offset:2px}"
+    },
+    {
+      "name": "Mode Tags",
+      "kind": "chip",
+      "refersTo": "mode-tag-self",
+      "description": "Labels separating techniques for self-massage and for another person.",
+      "html": "<span class=\"ds-tag ds-tag-self\">Em mim</span> <span class=\"ds-tag ds-tag-partner\">Em outra pessoa</span>",
+      "css": ".ds-tag{display:inline-block;padding:2px 8px;border-radius:4px;font:600 0.75rem/1.5 system-ui,-apple-system,sans-serif;letter-spacing:0.02em}.ds-tag-self{background:oklch(0.90 0.05 45);color:oklch(0.49 0.14 36)}.ds-tag-partner{background:oklch(0.88 0.035 135);color:oklch(0.40 0.05 140)}"
+    },
+    {
+      "name": "Tray",
+      "kind": "custom",
+      "refersTo": "tray",
+      "description": "Fixed bottom tray: serif count, faded names, clear link, primary pill at thumb reach.",
+      "html": "<div class=\"ds-tray\"><div class=\"ds-tray-info\"><div class=\"ds-tray-count\">3 músculos</div><div class=\"ds-tray-names\">Trapézio, Elevador da escápula, Romboides</div></div><button class=\"ds-tray-clear\">Limpar</button><button class=\"ds-tray-go\">Ver massagens (3)</button></div>",
+      "css": ".ds-tray{display:flex;align-items:center;gap:12px;min-height:76px;padding:10px 12px 10px 16px;background:oklch(0.965 0.016 85);border-top:1px solid oklch(0.80 0.03 70);box-shadow:0 -6px 18px oklch(0.3 0.03 60 / 0.08);color:oklch(0.26 0.03 50)}.ds-tray-info{flex:1;min-width:0}.ds-tray-count{font:1.0625rem \"Libre Caslon Text\",Georgia,serif}.ds-tray-names{font:0.8125rem system-ui,sans-serif;color:oklch(0.43 0.035 55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-tray-clear{min-height:44px;padding:0 8px;border:0;background:none;font:0.875rem system-ui,sans-serif;color:oklch(0.43 0.035 55);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ds-tray-go{min-height:48px;padding:0 20px;border:0;border-radius:999px;background:oklch(0.49 0.14 36);color:oklch(0.985 0.008 80);font:600 0.9375rem system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1)}.ds-tray-go:hover{background:oklch(0.44 0.13 36)}.ds-tray-go:focus-visible,.ds-tray-clear:focus-visible{outline:2px solid oklch(0.49 0.14 36);outline-offset:2px}"
+    },
+    {
+      "name": "Plate Leader and Tag",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "Signature: hairline leader from anchor dot on a muscle wash to a numbered tag; selected state in terracotta.",
+      "html": "<figure class=\"ds-plate\"><figcaption><span>Prancha II</span><span>Costas</span></figcaption><svg viewBox=\"0 0 220 120\" role=\"img\" aria-label=\"Detalhe da prancha\"><path class=\"ds-m\" d=\"M30 30 Q60 15 90 30 L95 80 Q60 95 28 80 Z\"/><path class=\"ds-m ds-m-on\" d=\"M110 35 Q130 28 150 38 L146 85 Q128 92 112 84 Z\"/><line class=\"ds-lead\" x1=\"70\" y1=\"50\" x2=\"180\" y2=\"40\"/><circle class=\"ds-dot\" cx=\"70\" cy=\"50\" r=\"2\"/><g class=\"ds-tagc\"><circle cx=\"192\" cy=\"40\" r=\"10\"/><text x=\"192\" y=\"40\">1</text></g><line class=\"ds-lead\" x1=\"130\" y1=\"62\" x2=\"180\" y2=\"78\"/><circle class=\"ds-dot\" cx=\"130\" cy=\"62\" r=\"2\"/><g class=\"ds-tagc ds-tagc-on\"><circle cx=\"192\" cy=\"78\" r=\"10\"/><text x=\"192\" y=\"78\">2</text></g></svg></figure>",
+      "css": ".ds-plate{margin:0;padding:8px;background:oklch(0.945 0.022 82)}.ds-plate figcaption{display:flex;justify-content:space-between;padding:6px 4px 2px;font:0.8125rem \"Libre Caslon Text\",Georgia,serif;font-variant:small-caps;letter-spacing:0.06em;color:oklch(0.43 0.035 55)}.ds-plate svg{display:block;width:100%;background:oklch(0.965 0.016 85);border:1px solid oklch(0.80 0.03 70);border-radius:2px}.ds-m{fill:oklch(0.79 0.05 66);stroke:oklch(0.26 0.03 50);stroke-opacity:0.55;stroke-width:0.8;transition:fill 220ms cubic-bezier(0.16,1,0.3,1)}.ds-m:hover{fill:oklch(0.74 0.06 62)}.ds-m-on,.ds-m-on:hover{fill:oklch(0.58 0.15 38);stroke:oklch(0.49 0.14 36);stroke-opacity:1;stroke-width:1.6}.ds-lead{stroke:oklch(0.26 0.03 50);stroke-width:0.8;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:0;animation:ds-draw 420ms cubic-bezier(0.16,1,0.3,1) both}.ds-dot{fill:oklch(0.26 0.03 50)}.ds-tagc circle{fill:oklch(0.965 0.016 85);stroke:oklch(0.26 0.03 50)}.ds-tagc text{font:12.5px \"Libre Caslon Text\",Georgia,serif;fill:oklch(0.26 0.03 50);text-anchor:middle;dominant-baseline:central}.ds-tagc-on circle{fill:oklch(0.58 0.15 38);stroke:oklch(0.49 0.14 36)}.ds-tagc-on text{fill:oklch(0.98 0.01 80)}@keyframes ds-draw{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.ds-lead{animation:none}}"
+    },
+    {
+      "name": "Alert Strip",
+      "kind": "card",
+      "refersTo": "alert-strip",
+      "description": "Contraindications and warning signs; always visible, never collapsed.",
+      "html": "<div class=\"ds-alert\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3 2 20h20L12 3z\"/><path d=\"M12 10v4M12 17h.01\"/></svg><p>Evite em caso de lesão recente, inchaço ou dor aguda. Procure um profissional.</p></div>",
+      "css": ".ds-alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid oklch(0.80 0.06 35);border-radius:10px;background:oklch(0.93 0.035 35);color:oklch(0.26 0.03 50);font:0.9375rem/1.5 system-ui,-apple-system,sans-serif}.ds-alert p{margin:0}.ds-alert svg{flex:none;margin-top:2px;color:oklch(0.50 0.16 28)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Atlas Plate",
+    "overview": "The body is a printed anatomical plate. The screen is a sheet of sand-toned atlas paper, the figure is drawn in dark brown ink with fine fiber hatching, and when a region is opened the muscles take their names through hairline leader lines ending in numbered tags, the way a bound atlas labels a printed plate. Everything around the plate is the book's binding: a sage cloth top bar, sage outlines for structural actions, ruled hairline lists for the legend and the technique entries. Terracotta is the only warm accent, and it means one thing: what the person has marked as theirs, and the one action that takes them forward.\n\nDensity is calm and reading-led. Lists are ruled rows, not stacked cards; text holds to 60 to 65 characters; touch targets never drop below 44px because the phone is often held in one hand or propped up during a routine. The serif carries names and titles like an atlas caption; the working sans carries the operation. Motion is one signature: on zoom the plate's viewBox eases in (520ms, exponential ease-out) and then each leader line draws itself from the muscle out to its number, staggered 45ms apart.\n\nThe system refuses the default health-app look: rounded card stacks, tiled glyph icons, gradients.",
+    "keyCharacteristics": [
+      "Sand atlas paper and brown ink; the plate is a ruled, near-square-cornered sheet.",
+      "Sage cloth for structure, terracotta only for selection and the primary action.",
+      "Libre Caslon Text for titles, names, numbers and captions; system sans for UI.",
+      "1px leader lines with an anchor dot, numbered circular tags, small-caps plate captions (\"Prancha II · Costas\").",
+      "Ruled hairline lists instead of cards; one ambient shadow in the whole system (the tray)."
+    ],
+    "rules": [
+      {
+        "name": "The Terracotta Means Mine Rule",
+        "body": "Terracotta marks only what the person selected and the single primary action that moves them forward. Never decoration, never a heading color, never a second competing button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bookcloth Rule",
+        "body": "Structure is sage: the bar, text buttons, links, disclosures, the \"outra pessoa\" mode. Sage never marks a selection.",
+        "section": "colors"
+      },
+      {
+        "name": "The Book and Bench Rule",
+        "body": "If an atlas would print it (a name, a title, a number, a caption), it is serif. If the person operates it (a button, a filter, a count of selected items in meta), it is sans. Headings are always serif at regular weight; 700 appears only on the current step number.",
+        "section": "typography"
+      },
+      {
+        "name": "The Popular First Rule",
+        "body": "The popular muscle name leads in body sans; the technical name follows in italic serif, smaller and faded.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Surfaces are printed, not stacked. Use a raised-paper tone and a 1px hairline before ever reaching for a shadow; the tray is the only exception.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Hairline Leader Rule",
+        "body": "Labels attach to the drawing by a thin ink leader (0.8 to 1 unit) that starts at a filled anchor dot on the muscle and ends at a numbered circular tag or a small-caps label. No callout boxes, no pins, no tooltips on the plate.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep terracotta for selection and the single primary action per view (The Terracotta Means Mine Rule).",
+      "**Do** set titles, names, numbers and captions in Libre Caslon Text at regular weight; keep operational UI in the system sans.",
+      "**Do** attach labels to the drawing with 1px ink leaders, an anchor dot and a numbered circular tag.",
+      "**Do** separate list content with 1px hairline rules on paper, not with card backgrounds.",
+      "**Do** keep every touch target at 44px or more, primary actions at 48px, and the main player button at 68px.",
+      "**Do** show the popular muscle name first and the technical name in faded italic serif beneath it.",
+      "**Do** honor prefers-reduced-motion: the zoom and leader drawing snap to their end state."
+    ],
+    "donts": [
+      "**Don't** build screens from stacks of rounded cards; rounded corners above 4px are for controls and the few standalone notices only.",
+      "**Don't** use tiled glyph icons or icon-in-a-colored-square tiles.",
+      "**Don't** use gradients on paper, cloth, the plate or any control.",
+      "**Don't** add shadows beyond the tray lift; depth is paper tone and hairline.",
+      "**Don't** use sage for selection or terracotta for structure.",
+      "**Don't** put warnings or contraindications in a muted or collapsed style; they keep the alert red icon in view."
+    ]
+  }
+}
