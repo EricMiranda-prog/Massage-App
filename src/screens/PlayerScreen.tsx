@@ -150,13 +150,13 @@ export function PlayerScreen({ ids, onExit }: Props) {
               ))}
             </ul>
 
-            <div className="timer" aria-live="off">
+            <div className="timer" aria-live="off" style={{ "--cool": Math.min(1, elapsed / t.seconds) } as React.CSSProperties}>
               <span className="timer__clock" role="timer" aria-label={`Faltam ${formatClock(remaining)}`}>
                 {formatClock(remaining)}
               </span>
               {sides === 2 && <span className="timer__side">{side === 0 ? 'Primeiro lado' : 'Agora o outro lado'}</span>}
             </div>
-            <div className="timer__rule" aria-hidden="true">
+            <div className="timer__rule" aria-hidden="true" style={{ "--cool": Math.min(1, elapsed / t.seconds) } as React.CSSProperties}>
               <span style={{ width: `${(elapsed / t.seconds) * 100}%` }} />
             </div>
 

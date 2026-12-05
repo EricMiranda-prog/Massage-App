@@ -1,7 +1,10 @@
-import { useMemo } from 'react';
-import { MUSCLE_BY_ID, REGIONS, REGION_BY_ID, roman, type View } from '../data/anatomy';
-import { ChevronLeft, ChevronRight, Check, Safety } from '../components/Icons';
-import { Plate, legendOrder } from '../components/Plate';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { MUSCLE_BY_ID, REGIONS, REGION_BY_ID, type View } from '../data/anatomy';
+import { ChevronLeft, Check, Safety } from '../components/Icons';
+import { BodyViewer } from '../components/BodyViewer';
+import { Tray } from '../components/Tray';
+import { legendOf } from '../lib/regions';
+import { getBodyScene } from '../three/bodyScene';
 
 interface Props {
   view: View;
@@ -15,24 +18,67 @@ interface Props {
   onSetRegion: (regionId: string, on: boolean) => void;
   lastSelection: string[];
   onResume: () => void;
+  onOpenRoutine: () => void;
+  onClear: () => void;
 }
 
-const VIEW_LABEL: Record<View, string> = { frente: 'Vista anterior', costas: 'Vista posterior' };
+const WIDE = '(min-width: 900px)';
+
+/** Mede o painel que cobre o corpo, para a câmera centralizar no espaço livre. */
+function useDockInset() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inset, setInset] = useState({ right: 0, bottom: 0 });
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const mq = window.matchMedia(WIDE);
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      setInset(mq.matches ? { right: r.width + 24, bottom: 0 } : { right: 0, bottom: r.height });
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    mq.addEventListener('change', measure);
+    measure();
+    return () => {
+      ro.disconnect();
+      mq.removeEventListener('change', measure);
+    };
+  }, []);
+  return [ref, inset] as const;
+}
 
 export function AtlasScreen(p: Props) {
   const region = p.regionId ? REGION_BY_ID[p.regionId] : null;
-  const view = region ? region.view : p.view;
   const selected = useMemo(() => new Set(p.selection), [p.selection]);
-  const plateNo = region ? REGIONS.indexOf(region) + 3 : view === 'frente' ? 1 : 2;
-
-  const legend = region ? legendOrder(region) : [];
+  const [dock, inset] = useDockInset();
+  const legend = region ? legendOf(region.id) : [];
   const allOn = legend.length > 0 && legend.every((m) => selected.has(m.id));
+  const regions = REGIONS.filter((r) => r.view === p.view);
 
-  const regions = REGIONS.filter((r) => r.view === view);
+  // Ao voltar para o corpo inteiro, a câmera volta para o lado salvo.
+  useEffect(() => {
+    if (!p.regionId) getBodyScene().setRegion(null);
+  }, [p.regionId]);
+
+  const showSide = (v: View) => {
+    p.onView(v);
+    getBodyScene().showSide(v);
+  };
 
   return (
-    <>
-      <header className="topbar">
+    <div className={`atlas${region ? ' atlas--region' : ''}`}>
+      <BodyViewer
+        facing={region ? region.view : p.view}
+        regionId={p.regionId}
+        selected={selected}
+        inset={inset}
+        onFacing={(v) => !region && v !== p.view && p.onView(v)}
+        onPickRegion={p.onRegion}
+        onToggle={p.onToggle}
+      />
+
+      <header className="topbar topbar--float">
         {region ? (
           <>
             <button type="button" className="topbar__back" onClick={p.onBack}>
@@ -43,68 +89,50 @@ export function AtlasScreen(p: Props) {
           </>
         ) : (
           <>
-            <h1 className="topbar__title">Alívio</h1>
+            <h1 className="topbar__title topbar__brand">Alívio</h1>
             <div className="segmented" role="group" aria-label="Lado do corpo">
-              <button type="button" aria-pressed={view === 'frente'} onClick={() => p.onView('frente')}>
+              <button type="button" aria-pressed={p.view === 'frente'} onClick={() => showSide('frente')}>
                 Frente
               </button>
-              <button type="button" aria-pressed={view === 'costas'} onClick={() => p.onView('costas')}>
+              <button type="button" aria-pressed={p.view === 'costas'} onClick={() => showSide('costas')}>
                 Costas
               </button>
             </div>
           </>
         )}
-        <button type="button" className="icon-btn" aria-label="Segurança e sinais de alerta" onClick={p.onSafety}>
+        <button type="button" className="icon-btn" aria-label="Segurança e créditos" onClick={p.onSafety}>
           <Safety size={22} />
         </button>
       </header>
 
-      <main className={`atlas${region ? ' atlas--region' : ''}`}>
-        <div className="plate-wrap">
-          <div className="plate-caption" aria-hidden="true">
-            <span>Prancha {roman(plateNo)}</span>
-            <span>{VIEW_LABEL[view]}</span>
-          </div>
-          <Plate
-            view={view}
-            focus={region}
-            selected={selected}
-            onToggle={p.onToggle}
-            onPickRegion={p.onRegion}
-            label={
-              region
-                ? `Músculos da região ${region.name}, numerados como na lista abaixo.`
-                : `Corpo humano, ${VIEW_LABEL[view].toLowerCase()}. Toque numa região ou use a lista de regiões.`
-            }
-          />
-        </div>
 
+      <div className="dock" ref={dock}>
         {region ? (
-          <section className="legend" aria-labelledby="legend-title">
-            <div className="legend__head">
-              <h2 className="legend__title" id="legend-title">
+          <section className="sheet" aria-labelledby="legend-title">
+            <div className="sheet__head">
+              <h2 className="sheet__title" id="legend-title">
                 Músculos
               </h2>
               <button type="button" className="text-btn" onClick={() => p.onSetRegion(region.id, !allOn)}>
                 {allOn ? 'Desmarcar todos' : 'Selecionar todos'}
               </button>
             </div>
-            <ul className="legend-list">
+            <ul className="muscle-list">
               {legend.map((m, i) => (
                 <li key={m.id}>
                   <button
                     type="button"
                     role="checkbox"
                     aria-checked={selected.has(m.id)}
-                    className="legend-row"
+                    className="muscle-row"
                     onClick={() => p.onToggle(m.id)}
                   >
-                    <span className="legend-num" aria-hidden="true">
+                    <span className="muscle-row__num" aria-hidden="true">
                       {i + 1}
                     </span>
-                    <span>
-                      <span className="legend-name">{m.name}</span>
-                      <span className="legend-tech">{m.technical}</span>
+                    <span className="muscle-row__text">
+                      <span className="muscle-row__name">{m.name}</span>
+                      <span className="muscle-row__tech">{m.technical}</span>
                     </span>
                     <span className="check" aria-hidden="true">
                       <Check size={15} />
@@ -115,11 +143,16 @@ export function AtlasScreen(p: Props) {
             </ul>
           </section>
         ) : (
-          <section className="region-index" aria-labelledby="regions-title">
+          <nav className="regions" aria-label={`Regiões · ${p.view}`}>
             {p.selection.length === 0 && p.lastSelection.length > 0 && (
               <div className="resume">
                 <span>
-                  Da última vez: {p.lastSelection.map((id) => MUSCLE_BY_ID[id]?.name.toLowerCase()).filter(Boolean).slice(0, 3).join(', ')}
+                  Da última vez:{' '}
+                  {p.lastSelection
+                    .map((id) => MUSCLE_BY_ID[id]?.name.toLowerCase())
+                    .filter(Boolean)
+                    .slice(0, 3)
+                    .join(', ')}
                   {p.lastSelection.length > 3 ? '…' : ''}
                 </span>
                 <button type="button" className="text-btn" onClick={p.onResume}>
@@ -127,33 +160,23 @@ export function AtlasScreen(p: Props) {
                 </button>
               </div>
             )}
-            <h2 className="section-title" id="regions-title">
-              Regiões · {view === 'frente' ? 'frente' : 'costas'}
-            </h2>
-            <ul className="index-list">
+            <ul className="region-chips">
               {regions.map((r) => {
-                const count = legendOrder(r).filter((m) => selected.has(m.id)).length;
+                const count = legendOf(r.id).filter((m) => selected.has(m.id)).length;
                 return (
                   <li key={r.id}>
-                    <button type="button" className="index-row" onClick={() => p.onRegion(r.id)}>
-                      <span className="index-row__name">
-                        {r.short}
-                        <small>{r.name}</small>
-                      </span>
-                      {count > 0 && (
-                        <span className="index-row__count">
-                          {count} {count === 1 ? 'escolhido' : 'escolhidos'}
-                        </span>
-                      )}
-                      <ChevronRight className="index-row__chev" size={18} />
+                    <button type="button" className="region-chip" onClick={() => p.onRegion(r.id)}>
+                      {r.short}
+                      {count > 0 && <span className="region-chip__count">{count}</span>}
                     </button>
                   </li>
                 );
               })}
             </ul>
-          </section>
+          </nav>
         )}
-      </main>
-    </>
+        <Tray selection={p.selection} onOpen={p.onOpenRoutine} onClear={p.onClear} />
+      </div>
+    </div>
   );
 }

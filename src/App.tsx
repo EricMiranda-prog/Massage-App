@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MUSCLE_BY_ID, musclesOf, type View } from './data/anatomy';
 import { useStored, useStoredSet } from './lib/store';
-import { Tray } from './components/Tray';
 import { AtlasScreen } from './screens/AtlasScreen';
 import { RoutineScreen } from './screens/RoutineScreen';
 import { PlayerScreen } from './screens/PlayerScreen';
@@ -91,13 +90,9 @@ export default function App() {
       return <SafetyScreen onBack={back} />;
     default:
       return (
-        <>
           <AtlasScreen
             view={view}
-            onView={(v) => {
-              setView(v);
-              window.scrollTo({ top: 0 });
-            }}
+            onView={setView}
             regionId={screen.region}
             onRegion={(id) => go({ name: 'atlas', region: id })}
             onBack={back}
@@ -107,9 +102,9 @@ export default function App() {
             onSetRegion={setRegion}
             lastSelection={lastSelection.filter((id) => MUSCLE_BY_ID[id])}
             onResume={() => setSelection(lastSelection)}
+            onOpenRoutine={() => go({ name: 'routine' })}
+            onClear={() => setSelection([])}
           />
-          <Tray selection={cleanSelection} onOpen={() => go({ name: 'routine' })} onClear={() => setSelection([])} />
-        </>
       );
   }
 }

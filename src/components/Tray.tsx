@@ -12,7 +12,7 @@ export function Tray({ selection, onOpen, onClear }: Props) {
     <div className="tray" role="region" aria-label="Músculos escolhidos">
       <div className="tray__info" aria-live="polite">
         {n === 0 ? (
-          <p className="tray__empty">Toque onde dói para começar.</p>
+          <p className="tray__empty">Gire o corpo e toque onde dói.</p>
         ) : (
           <>
             <p className="tray__count">

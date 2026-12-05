@@ -1,0 +1,16 @@
+corpo.glb — modelo muscular usado pelo Alívio
+
+Derivado do sistema muscular do Z-Anatomy (arquivo MuscularSystem100.fbx),
+que por sua vez deriva do BodyParts3D. O arquivo foi convertido para glTF,
+reduzido (simplificação de malha e quantização), teve os nomes de alguns
+músculos marcados para o app e partes não musculares removidas.
+
+Créditos e licenças:
+- BodyParts3D, © The Database Center for Life Science — CC BY-SA 2.1 Japan
+  https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+- Z-Anatomy — The open source atlas of anatomy — CC BY-SA 4.0
+  https://github.com/LluisV/Z-Anatomy
+
+Este arquivo (corpo.glb) é distribuído sob a mesma licença CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
+O script que gera o arquivo está em scripts/build-model.mjs.

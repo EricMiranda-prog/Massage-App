@@ -78,6 +78,24 @@ export function SafetyScreen({ onBack }: { onBack: () => void }) {
             ))}
           </ul>
         </section>
+        <section className="safety-section" aria-labelledby="credits-title">
+          <h2 id="credits-title">Modelo 3D do corpo</h2>
+          <p className="safety-text">
+            Músculos do{' '}
+            <a href="https://github.com/LluisV/Z-Anatomy" target="_blank" rel="noreferrer">
+              Z-Anatomy
+            </a>{' '}
+            (CC BY-SA 4.0), baseado no{' '}
+            <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noreferrer">
+              BodyParts3D, © The Database Center for Life Science
+            </a>{' '}
+            (CC BY-SA 2.1 Japão). O modelo foi simplificado e adaptado para o app e é distribuído sob a mesma licença{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noreferrer">
+              CC BY-SA 4.0
+            </a>
+            .
+          </p>
+        </section>
       </main>
     </>
   );
